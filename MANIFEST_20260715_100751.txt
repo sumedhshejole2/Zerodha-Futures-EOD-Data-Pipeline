@@ -1,0 +1,18 @@
+Zerodha Futures Medallion Package
+Timestamp suffix: 20260715_100751
+
+Core files:
+- dags/zerodha_futures_medallion_pipeline.py
+- glue_jobs/bronze_to_silver.py
+- glue_jobs/silver_to_gold.py
+- sql/redshift/001_create_objects.sql
+- sql/redshift/002_manual_copy_merge_template.sql
+- quant_app/app.py
+- quant_app/data_access.py
+- deploy/create_glue_databases.py
+- deploy/upload_glue_scripts.py
+- config/airflow_variables.example.json
+- iam/airflow_execution_policy.json
+- iam/glue_service_policy.json
+- README.md
+- CHANGES.md

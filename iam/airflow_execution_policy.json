@@ -1,0 +1,65 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SourceS3Read",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:ListBucket"],
+      "Resource": [
+        "arn:aws:s3:::zerodha-dump",
+        "arn:aws:s3:::zerodha-dump/*"
+      ]
+    },
+    {
+      "Sid": "MedallionS3Access",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::alpha-eod-ieod-data",
+        "arn:aws:s3:::alpha-eod-ieod-data/zerodha-futures/*"
+      ]
+    },
+    {
+      "Sid": "GlueOrchestration",
+      "Effect": "Allow",
+      "Action": [
+        "glue:CreateCrawler",
+        "glue:UpdateCrawler",
+        "glue:StartCrawler",
+        "glue:GetCrawler",
+        "glue:GetCrawlerMetrics",
+        "glue:CreateJob",
+        "glue:UpdateJob",
+        "glue:StartJobRun",
+        "glue:GetJob",
+        "glue:GetJobRun",
+        "glue:BatchStopJobRun",
+        "glue:CreateDatabase",
+        "glue:GetDatabase",
+        "glue:GetDatabases",
+        "glue:GetTable",
+        "glue:GetTables",
+        "iam:PassRole"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RedshiftDataApi",
+      "Effect": "Allow",
+      "Action": [
+        "redshift-data:ExecuteStatement",
+        "redshift-data:BatchExecuteStatement",
+        "redshift-data:DescribeStatement",
+        "redshift-data:GetStatementResult",
+        "redshift-data:CancelStatement",
+        "secretsmanager:GetSecretValue"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
